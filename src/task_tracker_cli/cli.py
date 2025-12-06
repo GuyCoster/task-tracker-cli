@@ -1,5 +1,10 @@
 import argparse
 
+from task_tracker_cli.task import DescriptionError
+
+from .storage import JsonStorage
+from .task_manager import TaskManager
+
 
 def parse_arguments():
     # parser
@@ -48,20 +53,27 @@ def parse_arguments():
 
 def main():
     args = parse_arguments()
+    storage = JsonStorage("data/tasks.json")
 
-    match args.command:
-        case "add":
-            print(args)
-        case "update":
-            print(args)
-        case "delete":
-            print(args)
-        case "mark-in-progress":
-            print(args)
-        case "mark-done":
-            print(args)
-        case "list":
-            print(args)
+    with TaskManager(storage) as manager:
+        match args.command:
+            case "add":
+                try:
+                    task = manager.add_task(description=args.description)
+                    print(f"Task added successfully (ID: {task.id})")
+                except DescriptionError as e:
+                    print(e.message)
+
+            case "update":
+                print(args)
+            case "delete":
+                print(args)
+            case "mark-in-progress":
+                print(args)
+            case "mark-done":
+                print(args)
+            case "list":
+                print(args)
 
 
 if __name__ == "__main__":

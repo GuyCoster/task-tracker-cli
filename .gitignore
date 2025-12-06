@@ -6,13 +6,14 @@ dist/
 wheels/
 *.egg-info
 
+# Personal tasks data
+data/*.json
+
 # Virtual environments
 .venv
 
 # Personal notes
 dataclass_notes.md
-
-# Personal notes
 pytest_notes.md
 
 # gemini tutor instructions

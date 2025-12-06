@@ -2,7 +2,12 @@ from datetime import datetime
 
 import pytest
 
-from task_tracker_cli.task import Status, Task
+from task_tracker_cli.task import (
+    DescriptionEmptyOrWhitespaceError,
+    DescriptionLenghtError,
+    Status,
+    Task,
+)
 
 
 @pytest.fixture
@@ -67,7 +72,7 @@ def test_invalid_description_raises_type_error():
 
 @pytest.mark.parametrize("invalid_description", ["", "   ", "\n", "\t"])
 def test_empty_description_raises_value_error(invalid_description):
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(DescriptionEmptyOrWhitespaceError) as exc_info:
         Task(id=1, description=invalid_description)
 
     assert "Invalid description: cannot be empty or just whitespace." in str(
@@ -77,7 +82,7 @@ def test_empty_description_raises_value_error(invalid_description):
 
 def test_long_description_raises_value_error():
     invalid_description = "a" * 51
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(DescriptionLenghtError) as exc_info:
         Task(id=1, description=invalid_description)
 
     assert "length cannot exceed 50 characters" in str(exc_info.value)
