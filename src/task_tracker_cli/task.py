@@ -3,6 +3,22 @@ from datetime import datetime
 from enum import Enum
 
 
+class DescriptionError(Exception):
+    pass
+
+
+class DescriptionEmptyOrWhitespaceError(DescriptionError):
+    def __init__(self, message):
+        self.message = message
+        super().__init__(message)
+
+
+class DescriptionLenghtError(DescriptionError):
+    def __init__(self, message):
+        self.message = message
+        super().__init__(message)
+
+
 class Status(Enum):
     TODO = "todo"
     IN_PROGRESS = "in-progress"
@@ -41,10 +57,12 @@ class Task:
             )
 
         if not self.description.strip():
-            raise ValueError("Invalid description: cannot be empty or just whitespace.")
+            raise DescriptionEmptyOrWhitespaceError(
+                "Invalid description: cannot be empty or just whitespace."
+            )
 
         if len(self.description) > 50:
-            raise ValueError(
+            raise DescriptionLenghtError(
                 f"Invalid description: length cannot exceed 50 characters. [Got: {len(self.description)}]"
             )
 
@@ -80,6 +98,6 @@ class Task:
             "id": self.id,
             "description": self.description,
             "status": self.status.value,
-            "created_at": self.created_at.toisoformat(),
-            "updated_at": self.updated_at.toisoformat(),
+            "created_at": self.created_at.isoformat(),
+            "updated_at": self.updated_at.isoformat(),
         }
